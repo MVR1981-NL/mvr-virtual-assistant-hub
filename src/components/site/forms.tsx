@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, Download, ArrowRight } from "lucide-react";
@@ -32,11 +32,23 @@ function PrivacyNote() {
 function SpamTrap() {
   return <div hidden aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>;
 }
-export function LeadForm({ initialType = "check", initialInterest, initialPakket }: { initialType?: RequestType; initialInterest?: typeof interestOptions[number]; initialPakket?: string }) {
+export function LeadForm({ initialType = "check", initialInterest, initialPakket, initialMessage }: { initialType?: RequestType; initialInterest?: typeof interestOptions[number]; initialPakket?: string; initialMessage?: string }) {
   const [type, setType] = useState<RequestType>(initialType);
+  const [prefillMessage, setPrefillMessage] = useState<string>(initialMessage ?? "");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const send = useServerFn(submitLead);
+
+  useEffect(() => {
+    try {
+      const pre = sessionStorage.getItem("mvr_prefill");
+      if (pre) {
+        setPrefillMessage(pre);
+        sessionStorage.removeItem("mvr_prefill");
+      }
+    } catch {}
+  }, []);
+
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (status === "sending") return;
@@ -86,7 +98,7 @@ export function LeadForm({ initialType = "check", initialInterest, initialPakket
           <div><label className={label} htmlFor="email">E-mailadres *</label><input id="email" name="email" type="email" required className={input} maxLength={255} autoComplete="email" aria-invalid={!!errors["email"]} aria-describedby={errors["email"] ? "email-error" : undefined} />{errors["email"] && <p id="email-error" className="mt-1 text-xs text-destructive">{errors["email"]}</p>}</div>
         </div>
         <div className="mt-4"><label className={label} htmlFor="company">Bedrijf</label><input id="company" name="company" className={input} maxLength={150} autoComplete="organization" /></div>
-        <div className="mt-4"><label className={label} htmlFor="message">Welke werkzaamheden blijven liggen? *</label><textarea id="message" name="message" required rows={4} className={input} maxLength={2000} placeholder={PLACEHOLDER[type]} aria-invalid={!!errors["message"]} aria-describedby={errors["message"] ? "message-error" : undefined} />{errors["message"] && <p id="message-error" className="mt-1 text-xs text-destructive">{errors["message"]}</p>}</div>
+        <div className="mt-4"><label className={label} htmlFor="message">Welke werkzaamheden blijven liggen? *</label><textarea id="message" name="message" required rows={4} className={input} maxLength={2000} placeholder={PLACEHOLDER[type]} value={prefillMessage} onChange={(e) => setPrefillMessage(e.target.value)} aria-invalid={!!errors["message"]} aria-describedby={errors["message"] ? "message-error" : undefined} />{errors["message"] && <p id="message-error" className="mt-1 text-xs text-destructive">{errors["message"]}</p>}</div>
         <SpamTrap />
       </fieldset>
       {Object.keys(errors).length > 0 && <p role="alert" className="mt-3 text-sm text-destructive">Controleer de gemarkeerde velden.</p>}
