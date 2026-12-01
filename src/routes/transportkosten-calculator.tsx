@@ -88,6 +88,12 @@ function TransportkostenCalculator() {
               <Button asChild><Link to="/pallet-calculator">Bereken ook je pallets <ArrowRight /></Link></Button>
               <Button asChild variant="outline"><Link to="/wachttijd-calculator">Bereken wachttijd</Link></Button>
             </div>
+            <div className="mt-5 rounded-xl bg-navy p-6 text-navy-foreground">
+              <h2 className="text-lg font-bold">Wil je dat ik dit voortaan voor je bijhoud?</h2>
+              <p className="mt-2 text-sm text-navy-muted">Je hebt net je kostprijs uitgerekend. Ik neem je transport-administratie over, van ritten bijwerken tot dossiers compleet maken. Jij houdt overzicht, ik doe het werk eromheen.</p>
+              <Button asChild className="mt-4 h-auto whitespace-normal bg-white py-3 text-slate-900 hover:bg-slate-100"><Link to="/contact" search={{ type: "capaciteit" }} onClick={() => { try { sessionStorage.setItem("mvr_prefill", "Ik heb de transportkosten-calculator gebruikt en wil dit uitbesteden. Kun je me vertellen wat je kunt overnemen?"); } catch {} }}>Laat mij dit bijhouden <ArrowRight /></Link></Button>
+              <p className="mt-3 text-xs text-navy-muted">Vrijblijvend - je bericht staat al voor je klaar, je hoeft alleen je gegevens in te vullen.</p>
+            </div>
           </div>
         </div>
       </Section>
