@@ -313,6 +313,28 @@ function Index() {
         </div>
       </Section>
 
+      {/* Gratis CMR-check - laagdrempelige eerste stap */}
+      <section className="bg-amber-50 px-5 py-16">
+        <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-2 md:items-center">
+          <div>
+            <Eyebrow>Gratis CMR-check</Eyebrow>
+            <h2 className="mt-3 text-3xl font-bold md:text-4xl">Stuur 1 CMR op, ik check hem gratis</h2>
+            <p className="mt-4 text-muted-foreground">Twijfel je of je CMR goed is ingevuld? Of blijven er steeds CMR's liggen? Stuur er 1 op, ik check hem gratis en zeg je eerlijk of je administratie op orde is. Geen verkoopgesprek, gewoon een check.</p>
+            <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
+              <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Binnen 1 werkdag reactie van Marcel zelf</li>
+              <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Je ziet meteen of je administratie klopt</li>
+              <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Daarna beslis jij of je het wilt uitbesteden</li>
+            </ul>
+          </div>
+          <div className="rounded-xl border bg-card p-7 shadow-card">
+            <h3 className="text-xl font-semibold">Wat je krijgt bij de gratis check</h3>
+            <p className="mt-2 text-sm text-muted-foreground">Ik kijk naar de verplichte velden, handtekeningen en of je wachttijd goed is gelogd. Je krijgt van mij terug wat goed is en wat je moet aanpassen.</p>
+            <Button asChild className="mt-5 h-auto w-full whitespace-normal py-3.5"><Link to="/contact" search={{ type: "check" }} onClick={() => { try { sessionStorage.setItem("mvr_prefill", "Ik wil gebruik maken van de gratis CMR-check. Ik stuur 1 CMR op om te laten controleren."); } catch {} }}>Gratis CMR-check aanvragen <ArrowRight /></Link></Button>
+            <p className="mt-3 text-center text-xs text-muted-foreground">Vrijblijvend - je bericht staat al voor je klaar.</p>
+          </div>
+        </div>
+      </section>
+
       {/* All tools - compact */}
       <Section>
         <Eyebrow>Gratis tools</Eyebrow>
