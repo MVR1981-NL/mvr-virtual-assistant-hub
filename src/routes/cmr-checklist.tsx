@@ -75,13 +75,14 @@ function CmrChecklist() {
           <Button asChild variant="outline"><Link to="/transport-tools">Alle transport tools</Link></Button>
         </div>
 
-        <div className="mt-8 rounded-xl border bg-card p-6 shadow-card">
-          <h2 className="text-lg font-bold">Blijft dit soort documentwerk liggen?</h2>
-          <p className="mt-1 text-sm text-muted-foreground">MVR neemt planbare document- en dossieradministratie over — van CMR-controle tot complete dossiers. Zo hoef jij dit niet na elke rit zelf na te jagen.</p>
+        <div className="mt-8 rounded-xl bg-navy p-6 text-navy-foreground shadow-card">
+          <h2 className="text-lg font-bold">Gratis CMR-check: stuur 1 CMR op</h2>
+          <p className="mt-2 text-sm text-navy-muted">Twijfel je of je CMR goed is ingevuld? Stuur 1 CMR op, ik check hem gratis en zeg je eerlijk of je administratie op orde is. Geen verkoopgesprek, gewoon een check.</p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <Button asChild><Link to="/diensten">Bekijk wat ik overneem <ArrowRight /></Link></Button>
-            <Button asChild variant="outline"><Link to="/contact" search={{ type: "check" }}>Vertel wat blijft liggen</Link></Button>
+            <Button asChild className="h-auto whitespace-normal bg-white py-3 text-slate-900 hover:bg-slate-100"><Link to="/contact" search={{ type: "check" }} onClick={() => { try { sessionStorage.setItem("mvr_prefill", "Ik wil gebruik maken van de gratis CMR-check. Ik stuur 1 CMR op om te laten controleren."); } catch {} }}>Gratis CMR-check aanvragen <ArrowRight /></Link></Button>
+            <Button asChild variant="outline" className="h-auto whitespace-normal border-white/30 bg-transparent py-3 text-white hover:bg-white/10 hover:text-white"><Link to="/diensten">Bekijk wat ik overneem</Link></Button>
           </div>
+          <p className="mt-3 text-xs text-navy-muted">Vrijblijvend - je bericht staat al voor je klaar.</p>
         </div>
       </Section>
     </SiteLayout>
