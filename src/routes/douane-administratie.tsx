@@ -27,7 +27,7 @@ const VOORBEELDEN = [
 ];
 
 const FAQ = [
-  { q: "Doet MVR ook de aangifte zelf?", a: "Waar mogelijk werk ik aangiftes direct uit in het platform van jouw organisatie. De formele verantwoordelijkheid en vergunningen blijven bij jou of je broker; ik zorg dat de inhoud klopt, compleet is en op tijd klaarligt." },
+  { q: "Doet MVR ook de aangifte zelf?", a: "Nee. Ik bereid aangiftes volledig voor in het platform van jouw organisatie, zodat alles klopt, compleet is en op tijd klaarligt. De formele aangifte en vergunningen blijven bij jou of je broker." },
   { q: "Wat als de regelgeving verandert, zoals EUDR?", a: "Ik volg de officiële bronnen en vertaal wat er verandert naar jouw situatie: welke producten, welke gegevens en welke dossiers je nodig hebt. Geen algemene nieuwsberichten, maar concreet wat jij moet regelen." },
   { q: "Werkt MVR ook samen met onze bestaande broker?", a: "Juist. Ik neem de communicatie en het uitzoekwerk richting je broker of expediteur over, zodat jij daar geen tijd meer aan kwijt bent en vertragingen worden voorkomen." },
   { q: "Hoe snel kan MVR starten?", a: "Na een gratis check bepalen we samen welke werkzaamheden geschikt zijn om over te nemen. Daarna kan ik vaak al binnen enkele dagen starten, volledig op afstand." },
