@@ -25,12 +25,23 @@ const PAKKET_LABELS: Record<string, string> = {
 function Contact() {
   const { type, pakket } = Route.useSearch();
   const pakketLabel = pakket ? PAKKET_LABELS[pakket] : null;
+  const isCheck = type === "check";
   return (
     <SiteLayout>
-      <PageHero eyebrow="Contact" title="Vertel wat blijft liggen" intro="Vertel kort welke werkzaamheden blijven liggen. Marcel neemt persoonlijk contact met je op om te kijken of er een match is." />
+      <PageHero
+        eyebrow={isCheck ? "Gratis CMR-check" : "Contact"}
+        title={isCheck ? "Laat één CMR nakijken" : "Vertel wat blijft liggen"}
+        intro={isCheck ? "Vertel kort waar je over twijfelt. Ik reageer persoonlijk en laat je weten hoe je de vrachtbrief veilig kunt delen." : "Vertel kort welke werkzaamheden blijven liggen. Marcel neemt persoonlijk contact met je op om te kijken of er een match is."}
+      />
       <Section className="pt-0 md:pt-0">
         <div className="grid gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2">
+            {isCheck && (
+              <div className="relative z-10 mb-5 rounded-xl border border-amber-200 bg-amber-50 p-5 shadow-card">
+                <p className="font-semibold text-slate-900">Gratis CMR-check - Laat één CMR nakijken</p>
+                <p className="mt-1 text-sm text-slate-600">Vertel kort waar je over twijfelt. Ik reageer persoonlijk en laat je weten hoe je de vrachtbrief veilig kunt delen, bijvoorbeeld via e-mail of WhatsApp. Je krijgt terug welke gegevens aandacht vragen en wat je eventueel moet aanpassen. Je hoeft je CMR dus niet hier te uploaden.</p>
+              </div>
+            )}
             {pakketLabel && (
               <div className="relative z-10 mb-5 rounded-xl border border-amber-200 bg-amber-50 p-5 shadow-card">
                 <p className="font-semibold text-slate-900">Je vraagt naar {pakketLabel}</p>
