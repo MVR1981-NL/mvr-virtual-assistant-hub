@@ -83,7 +83,7 @@ function DouaneAdministratie() {
             </blockquote>
             <p className="mt-4 text-sm font-semibold">Kevin Bakx</p>
             <p className="text-xs text-muted-foreground">Head of Supply Chain @ Honeybalm</p>
-            <Link to="/contact" search={{ type: "check" }} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+            <Link to="/contact" search={{ type: "vraag" }} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
               Vraag de gratis check aan <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
