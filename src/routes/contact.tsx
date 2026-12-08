@@ -5,13 +5,13 @@ import { SiteLayout, PageHero, Section } from "@/components/site/SiteLayout";
 import { LeadForm } from "@/components/site/forms";
 import { pageHead, SITE } from "@/lib/site";
 
-const search = z.object({ type: z.enum(["check", "capaciteit", "vraag"]).optional(), pakket: z.enum(["flex10", "flex20", "flex25", "sprint"]).optional() });
+const search = z.object({ type: z.enum(["cmr", "check", "capaciteit", "vraag", "algemeen"]).optional(), pakket: z.enum(["flex10", "flex20", "flex25", "sprint"]).optional() });
 
 export const Route = createFileRoute("/contact")({
   validateSearch: search,
   head: () => pageHead(
     "Contact & gratis check | MVR Logistiek & Douane",
-    "Vraag de gratis check aan of vertel welke logistieke of douane-werkzaamheden blijven liggen. Reactie van Marcel persoonlijk, ook via WhatsApp.", "/contact"),
+    "Vraag de gratis check aan of vertel welke logistieke of douane-werkzaamheden blijven liggen. Reactie van Marcel persoonlijk, ook via 【entity-WhatsApp¦canonical_name=WhatsApp】.", "/contact"),
   component: Contact,
 });
 
@@ -25,18 +25,19 @@ const PAKKET_LABELS: Record<string, string> = {
 function Contact() {
   const { type, pakket } = Route.useSearch();
   const pakketLabel = pakket ? PAKKET_LABELS[pakket] : null;
-  const isCheck = type === "check";
+  const isCmr = type === "cmr" || type === "check";
+  const formType = isCmr ? "check" : type === "capaciteit" ? "capaciteit" : "vraag";
   return (
     <SiteLayout>
       <PageHero
-        eyebrow={isCheck ? "Gratis CMR-check" : "Contact"}
-        title={isCheck ? "Laat één CMR nakijken" : "Vertel wat blijft liggen"}
-        intro={isCheck ? "Vertel kort waar je over twijfelt. Ik reageer persoonlijk en laat je weten hoe je de vrachtbrief veilig kunt delen." : "Vertel kort welke werkzaamheden blijven liggen. Marcel neemt persoonlijk contact met je op om te kijken of er een match is."}
+        eyebrow={isCmr ? "Gratis CMR-check" : "Contact"}
+        title={isCmr ? "Laat één CMR nakijken" : "Vertel wat blijft liggen"}
+        intro={isCmr ? "Vertel kort waar je over twijfelt. Ik reageer persoonlijk en laat je weten hoe je de vrachtbrief veilig kunt delen." : "Vertel kort welke werkzaamheden blijven liggen. Marcel neemt persoonlijk contact met je op om te kijken of er een match is."}
       />
       <Section className="pt-0 md:pt-0">
         <div className="grid gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            {isCheck && (
+            {isCmr && (
               <div className="relative z-10 mb-5 rounded-xl border border-amber-200 bg-amber-50 p-5 shadow-card">
                 <p className="font-semibold text-slate-900">Gratis CMR-check - Laat één CMR nakijken</p>
                 <p className="mt-1 text-sm text-slate-600">Vertel kort waar je over twijfelt. Ik reageer persoonlijk en laat je weten hoe je de vrachtbrief veilig kunt delen, bijvoorbeeld via e-mail of WhatsApp. Je krijgt terug welke gegevens aandacht vragen en wat je eventueel moet aanpassen. Je hoeft je CMR dus niet hier te uploaden.</p>
@@ -48,7 +49,7 @@ function Contact() {
                 <p className="mt-1 text-sm text-slate-600">Vertel kort welk werk blijft liggen en wanneer dat vooral speelt. Ik lees je bericht zelf en laat weten welke taken ik kan overnemen en welke informatie ik daarvoor nodig heb.</p>
               </div>
             )}
-            <LeadForm key={`${type ?? "check"}-${pakket ?? ""}`} initialType={type ?? "check"} initialPakket={pakket} />
+            <LeadForm key={`${formType}-${pakket ?? ""}`} initialType={formType} initialPakket={pakket} />
           </div>
           <aside className="space-y-4">
             <a href={SITE.whatsapp} target="_blank" rel="noreferrer" className="flex items-center gap-4 rounded-xl bg-whatsapp p-5 text-whatsapp-foreground shadow-card">
