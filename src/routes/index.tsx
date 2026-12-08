@@ -236,7 +236,7 @@ function Index() {
         </div>
         <p className="mt-3 text-xs text-muted-foreground">Voorbeeld met fictieve gegevens, om te laten zien hoe je overzicht eruit ziet na de overdracht.</p>
 
-        <Button asChild className="mt-6 h-auto whitespace-normal py-3"><Link to="/contact" search={{ type: "Vraag" }}>Vertel wat blijft liggen <ArrowRight /></Link></Button>
+        <Button asChild className="mt-6 h-auto whitespace-normal py-3"><Link to="/contact" search={{ type: "vraag" }}>Vertel wat blijft liggen <ArrowRight /></Link></Button>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">Beschrijf kort wat er blijft liggen. Ik reageer persoonlijk en laat weten wat ik kan overnemen en welke informatie ik daarvoor nodig heb.</p>
       </Section>
 
@@ -278,7 +278,7 @@ function Index() {
         <div className="mt-10 border-t pt-8">
           <h3 className="text-xl font-semibold">Wat levert de gratis check je op?</h3>
           <p className="mt-3 max-w-2xl text-muted-foreground">We bespreken jouw knelpunt, welke taken je kunt overdragen en welke informatie daarvoor nodig is. Daarna bepalen we samen of ondersteuning past. Je zit nergens aan vast.</p>
-          <Button asChild className="mt-5 h-auto whitespace-normal py-3"><Link to="/contact" search={{ type: "Vraag" }}>Vertel wat blijft liggen <ArrowRight /></Link></Button>
+          <Button asChild className="mt-5 h-auto whitespace-normal py-3"><Link to="/contact" search={{ type: "vraag" }}>Vertel wat blijft liggen <ArrowRight /></Link></Button>
         </div>
       </Section>
 
