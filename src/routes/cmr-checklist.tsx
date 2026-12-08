@@ -79,10 +79,10 @@ function CmrChecklist() {
         </div>
 
         <div className="mt-8 rounded-xl bg-navy p-6 text-navy-foreground shadow-card">
-          <h2 className="text-lg font-bold">Gratis CMR-check: stuur 1 CMR op</h2>
-          <p className="mt-2 text-sm text-navy-muted">Twijfel je of je CMR goed is ingevuld? Stuur 1 CMR op, ik check hem gratis en zeg je eerlijk wat er op deze ene CMR aandacht vraagt. Geen verkoopgesprek, gewoon een check.</p>
+          <h2 className="text-lg font-bold">Gratis CMR-check: Laat één CMR nakijken</h2>
+          <p className="mt-2 text-sm text-navy-muted">Vertel kort waar je over twijfelt. Ik reageer persoonlijk en laat je weten hoe je de vrachtbrief kunt delen. Je krijgt terug welke gegevens aandacht vragen en wat je eventueel kunt aanpassen. Geen verkoopgesprek, gewoon een check.</p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <Button asChild className="h-auto whitespace-normal bg-white py-3 text-slate-900 hover:bg-slate-100"><Link to="/contact" search={{ type: "cmr" }} onClick={() => { try { sessionStorage.setItem("mvr_prefill", "Ik wil gebruik maken van de gratis CMR-check. Ik stuur 1 CMR op om te laten controleren."); } catch {} }}>Gratis CMR-check aanvragen <ArrowRight /></Link></Button>
+            <Button asChild className="h-auto whitespace-normal bg-white py-3 text-slate-900 hover:bg-slate-100"><Link to="/contact" search={{ type: "cmr" }} onClick={() => { try { sessionStorage.setItem("mvr_prefill", "Ik wil gebruik maken van de gratis CMR-check. Ik twijfel over: "); } catch {} }}>Vraag een CMR-check aan <ArrowRight /></Link></Button>
             <Button asChild variant="outline" className="h-auto whitespace-normal border-white/30 bg-transparent py-3 text-white hover:bg-white/10 hover:text-white"><Link to="/diensten">Bekijk wat ik overneem</Link></Button>
           </div>
           <p className="mt-3 text-xs text-navy-muted">Vrijblijvend - je bericht staat al voor je klaar.</p>
