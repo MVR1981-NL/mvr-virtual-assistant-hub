@@ -58,7 +58,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
                 </Link>
               );
             })}
-            <Link to="/contact" search={{ type: "check" }} className="whitespace-nowrap rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:brightness-110">
+            <Link to="/contact" search={{ type: "vraag" }} className="whitespace-nowrap rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition hover:brightness-110">
               Vertel wat blijft liggen
             </Link>
           </nav>
@@ -98,7 +98,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             })}
             <Link to="/faq" onClick={() => setOpen(false)} className="block border-b border-navy-foreground/10 py-3 text-base font-medium">Veelgestelde vragen</Link>
             <Link to="/contact" onClick={() => setOpen(false)} className="block border-b border-navy-foreground/10 py-3 text-base font-medium">Contact</Link>
-            <Link to="/contact" search={{ type: "check" }} onClick={() => setOpen(false)} className="mt-4 block rounded-md bg-primary px-4 py-3 text-center font-semibold text-primary-foreground">
+            <Link to="/contact" search={{ type: "vraag" }} onClick={() => setOpen(false)} className="mt-4 block rounded-md bg-primary px-4 py-3 text-center font-semibold text-primary-foreground">
               Vertel wat blijft liggen
             </Link>
           </nav>
@@ -182,7 +182,7 @@ export function PageHero({ eyebrow, title, intro, children }: { eyebrow: string;
 export function CtaButtons({ dark = false }: { dark?: boolean }) {
   return (
     <div className="mt-8 flex flex-wrap gap-3">
-      <Link to="/contact" search={{ type: "check" }} className="rounded-md bg-primary px-6 py-3.5 font-semibold text-primary-foreground shadow-card transition hover:brightness-110">
+      <Link to="/contact" search={{ type: "vraag" }} className="rounded-md bg-primary px-6 py-3.5 font-semibold text-primary-foreground shadow-card transition hover:brightness-110">
         Vertel wat blijft liggen
       </Link>
       <Link to="/contact" search={{ type: "capaciteit" }} className={`rounded-md border px-6 py-3.5 font-semibold transition ${dark ? "border-navy-foreground/30 text-navy-foreground hover:bg-navy-foreground/10" : "border-foreground/20 text-foreground hover:bg-secondary"}`}>
