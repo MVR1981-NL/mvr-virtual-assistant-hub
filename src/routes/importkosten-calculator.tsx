@@ -6,7 +6,7 @@ import { pageHead } from "@/lib/site";
 export const Route = createFileRoute("/importkosten-calculator")({
   head: () => pageHead(
     "Importkosten Calculator - Bereken invoerrechten en BTW | MVR Virtual Assistant",
-    "Bereken direct je invoerrechten, BTW bij import en totale landed cost voor import van buiten de EU. Gratis, zonder account.",
+    "Bereken direct je invoerrechten, BTW bij import en geschat totaal op basis van je invoer voor import van buiten de EU. Gratis, zonder account.",
     "/importkosten-calculator"),
   component: ImportkostenCalculator,
 });
@@ -48,6 +48,7 @@ function ImportkostenCalculator() {
   const invoerrechten = douanewaarde * (tariefNum / 100);
   const btwBasis = douanewaarde + invoerrechten;
   const btw = artikel23 ? 0 : btwBasis * 0.21;
+  const kostenExclusiefBtw = douanewaarde + invoerrechten;
   const totaal = douanewaarde + invoerrechten + btw;
 
   const handleCategorie = (value: string) => {
@@ -60,7 +61,7 @@ function ImportkostenCalculator() {
 
   return (
     <SiteLayout>
-      <PageHero eyebrow="Calculator" title="Wat kost import van buiten de EU?" intro="Vul je goederenwaarde, transport en verzekering in en zie direct je invoerrechten, BTW bij import en totale landed cost." />
+      <PageHero eyebrow="Calculator" title="Wat kost import van buiten de EU?" intro="Vul je goederenwaarde, transport en verzekering in en zie direct je invoerrechten, BTW bij import en geschat totaal op basis van je invoer." />
       <Section>
         <img src="/site-assets/Customs.jpg" alt="Customs declaration document" className="w-full h-64 object-cover rounded-2xl mb-8" />
         <div className="mx-auto max-w-3xl">
@@ -80,6 +81,7 @@ function ImportkostenCalculator() {
                 <option key={t.value} value={t.value}>{t.label}</option>
               ))}
             </select>
+            <p className="mt-1 text-xs text-muted-foreground">Categorieën tonen veelvoorkomende tarieven als voorbeeld.</p>
 
             <label className="mt-4 block text-sm font-semibold">Invoerrecht %</label>
             <input value={tarief} onChange={(e) => setTarief(e.target.value)} inputMode="decimal" className="mt-1 w-full rounded-lg border px-3 py-2" placeholder="6" />
@@ -96,18 +98,19 @@ function ImportkostenCalculator() {
             <div className="mt-4 space-y-2 text-sm">
               <div className="flex justify-between"><span>Douanewaarde</span><strong>{formatEUR(douanewaarde)}</strong></div>
               <div className="flex justify-between"><span>Invoerrechten ({tariefNum}%)</span><strong>{formatEUR(invoerrechten)}</strong></div>
-              <div className="flex justify-between"><span>BTW bij import {artikel23 ? "(verlegd)" : "(21%)"}</span><strong>{formatEUR(btw)}</strong></div>
-              <div className="flex justify-between border-t border-white/20 pt-3 text-base"><span>Totale landed cost</span><strong>{formatEUR(totaal)}</strong></div>
+              <div className="flex justify-between"><span>Kosten exclusief invoer-btw</span><strong>{formatEUR(kostenExclusiefBtw)}</strong></div>
+              <div className="flex justify-between"><span>Berekende invoer-btw {artikel23 ? "(verlegd)" : "(21%)"}</span><strong>{formatEUR(btw)}</strong></div>
+              <div className="flex justify-between border-t border-white/20 pt-3 text-base"><span>Geschat totaal op basis van je invoer</span><strong>{formatEUR(totaal)}</strong></div>
             </div>
             {artikel23 && <p className="mt-3 text-xs text-slate-300">BTW is verlegd naar je BTW-aangifte en staat daarom op 0 euro bij invoer.</p>}
-            <p className="mt-3 text-xs text-slate-300">Formule: Douanewaarde = Goederen + Transport + Verzekering. Invoerrechten = Douanewaarde x tarief. BTW = (Douanewaarde + Invoerrechten) x 21%.</p>
+            <p className="mt-3 text-xs text-slate-300">Formule: Douanewaarde = Goederen + Transport + Verzekering. Invoerrechten = Douanewaarde x tarief. BTW = (Douanewaarde + Invoerrechten) x 21%. Exclusief inklaringskosten.</p>
           </div>
 
-          <p className="mt-4 text-xs text-muted-foreground">Dit is een indicatie op basis van de door jou ingevulde gegevens, zonder accijns en zonder antidumpingrechten. Voor een exacte berekening op basis van je HS-code, vraag een gratis check aan.</p>
+          <p className="mt-4 text-xs text-muted-foreground">Dit is een schatting op basis van de door jou ingevulde gegevens, zonder accijns, zonder antidumpingrechten en zonder inklaringskosten. Voor een exacte berekening op basis van je HS-code, vraag een gratis check aan.</p>
 
           <div className="mt-6 rounded-xl border bg-card p-5 shadow-card">
             <h2 className="text-lg font-bold">Wil je dit werk niet zelf blijven doen?</h2>
-            <p className="mt-1 text-sm text-muted-foreground">MVR neemt je douane-administratie over — van berekening tot aangifte en dossier. Zo hoef jij dit niet elke keer zelf uit te zoeken.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Ik verzamel en controleer de gegevens, bereid de aangifte voor en werk die waar afgesproken uit in jouw systeem. Vooraf leggen we vast wie de aangifte formeel indient en wie welke verantwoordelijkheid draagt.</p>
             <div className="mt-4 flex flex-wrap gap-3">
               <Link to="/douane-administratie" className="inline-block rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white">Bekijk douane-administratie</Link>
               <Link to="/contact" search={{ type: "check" }} className="inline-block rounded-lg border px-4 py-2.5 text-sm font-semibold">Vertel wat blijft liggen</Link>
