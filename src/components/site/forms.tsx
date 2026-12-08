@@ -16,9 +16,14 @@ const TYPES: { value: RequestType; label: string }[] = [
   { value: "vraag", label: "Andere vraag" },
 ];
 const PLACEHOLDER: Record<RequestType, string> = {
-  check: "Bijvoorbeeld: onze dossiers blijven liggen en we zijn veel tijd kwijt aan ontbrekende documenten.",
+  check: "Bijvoorbeeld: Op deze CMR twijfel ik over het gewicht en de handtekening...",
   capaciteit: "Welke werkzaamheden blijven liggen? Hoeveel werk is het ongeveer?",
   vraag: "Waar kan ik je mee helpen?",
+};
+const MESSAGE_LABEL: Record<RequestType, string> = {
+  check: "Waar twijfel je over? *",
+  capaciteit: "Welke werkzaamheden blijven liggen? *",
+  vraag: "Welke werkzaamheden blijven liggen? *",
 };
 const PAKKET_LABELS: Record<string, string> = {
   flex10: "FLEX 10",
@@ -87,7 +92,7 @@ export function LeadForm({ initialType = "check", initialInterest, initialPakket
   return (
     <form onSubmit={onSubmit} noValidate aria-busy={status === "sending"} className="rounded-lg border bg-card p-6 shadow-card md:p-8">
       <h2 className="text-2xl font-bold">Waar zoek je hulp bij?</h2>
-      <p className="mt-2 text-sm text-muted-foreground">Vertel kort wat er blijft liggen. Samen bepalen we welke taken overdraagbaar zijn, wat intern blijft en welke capaciteit past.</p>
+      <p className="mt-2 text-sm text-muted-foreground">{type === "check" ? "Vertel kort waar je over twijfelt. Ik reageer persoonlijk en laat je weten hoe je de vrachtbrief veilig kunt delen." : "Vertel kort wat er blijft liggen. Samen bepalen we welke taken overdraagbaar zijn, wat intern blijft en welke capaciteit past."}</p>
       <fieldset className="mt-6" disabled={status === "sending"}>
         <legend className={label}>Waar gaat het over?</legend>
         <div className="grid grid-cols-3 gap-2">
@@ -98,12 +103,12 @@ export function LeadForm({ initialType = "check", initialInterest, initialPakket
           <div><label className={label} htmlFor="email">E-mailadres *</label><input id="email" name="email" type="email" required className={input} maxLength={255} autoComplete="email" aria-invalid={!!errors["email"]} aria-describedby={errors["email"] ? "email-error" : undefined} />{errors["email"] && <p id="email-error" className="mt-1 text-xs text-destructive">{errors["email"]}</p>}</div>
         </div>
         <div className="mt-4"><label className={label} htmlFor="company">Bedrijf</label><input id="company" name="company" className={input} maxLength={150} autoComplete="organization" /></div>
-        <div className="mt-4"><label className={label} htmlFor="message">Welke werkzaamheden blijven liggen? *</label><textarea id="message" name="message" required rows={4} className={input} maxLength={2000} placeholder={PLACEHOLDER[type]} value={prefillMessage} onChange={(e) => setPrefillMessage(e.target.value)} aria-invalid={!!errors["message"]} aria-describedby={errors["message"] ? "message-error" : undefined} />{errors["message"] && <p id="message-error" className="mt-1 text-xs text-destructive">{errors["message"]}</p>}</div>
+        <div className="mt-4"><label className={label} htmlFor="message">{MESSAGE_LABEL[type]}</label><textarea id="message" name="message" required rows={4} className={input} maxLength={2000} placeholder={PLACEHOLDER[type]} value={prefillMessage} onChange={(e) => setPrefillMessage(e.target.value)} aria-invalid={!!errors["message"]} aria-describedby={errors["message"] ? "message-error" : undefined} />{errors["message"] && <p id="message-error" className="mt-1 text-xs text-destructive">{errors["message"]}</p>}</div>
         <SpamTrap />
       </fieldset>
       {Object.keys(errors).length > 0 && <p role="alert" className="mt-3 text-sm text-destructive">Controleer de gemarkeerde velden.</p>}
       {status === "error" && <p role="alert" className="mt-4 text-sm text-destructive">Je aanvraag is niet opgeslagen. Probeer het opnieuw of mail naar <a className="underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>}
-      <Button type="submit" disabled={status === "sending"} className="mt-6 h-auto w-full whitespace-normal py-3.5">{status === "sending" ? "Versturen…" : "Verstuur mijn vraag"}<ArrowRight /></Button>
+      <Button type="submit" disabled={status === "sending"} className="mt-6 h-auto w-full whitespace-normal py-3.5">{status === "sending" ? "Versturen…" : type === "check" ? "Vraag een CMR-check aan" : "Verstuur mijn vraag"}<ArrowRight /></Button>
       <p className="mt-3 text-sm font-medium">Vrijblijvend · Persoonlijk contact met Marcel</p><PrivacyNote />
     </form>
   );
