@@ -236,7 +236,7 @@ function Index() {
         </div>
         <p className="mt-3 text-xs text-muted-foreground">Voorbeeld met fictieve gegevens, om te laten zien hoe je overzicht eruit ziet na de overdracht.</p>
 
-        <Button asChild className="mt-6 h-auto whitespace-normal py-3"><Link to="/contact" search={{ type: "check" }}>Vertel wat blijft liggen <ArrowRight /></Link></Button>
+        <Button asChild className="mt-6 h-auto whitespace-normal py-3"><Link to="/contact" search={{ type: "Vraag" }}>Vertel wat blijft liggen <ArrowRight /></Link></Button>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">Beschrijf kort wat er blijft liggen. Ik reageer persoonlijk en laat weten wat ik kan overnemen en welke informatie ik daarvoor nodig heb.</p>
       </Section>
 
