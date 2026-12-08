@@ -15,7 +15,7 @@ export const LEGAL: Record<"privacy" | "voorwaarden", Block[]> = {
 ],
 [
 "p",
-"Marcel M.W.C. van Roosendaal is onze Functionaris Gegevensbescherming en te bereiken via info@mvrvirtualassistant.nl."
+"Marcel M.W.C. van Roosendaal is ons aanspreekpunt voor privacy en te bereiken via info@mvrvirtualassistant.nl."
 ],
 [
 "p",
