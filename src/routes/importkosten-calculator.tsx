@@ -113,7 +113,7 @@ function ImportkostenCalculator() {
             <p className="mt-1 text-sm text-muted-foreground">Ik verzamel en controleer de gegevens, bereid de aangifte voor en werk die waar afgesproken uit in jouw systeem. Vooraf leggen we vast wie de aangifte formeel indient en wie welke verantwoordelijkheid draagt.</p>
             <div className="mt-4 flex flex-wrap gap-3">
               <Link to="/douane-administratie" className="inline-block rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white">Bekijk douane-administratie</Link>
-              <Link to="/contact" search={{ type: "check" }} className="inline-block rounded-lg border px-4 py-2.5 text-sm font-semibold">Vertel wat blijft liggen</Link>
+             <Link to="/contact" search={{ type: "vraag" }} className="inline-block rounded-lg border px-4 py-2.5 text-sm font-semibold">Vertel wat blijft liggen</Link>
             </div>
             <p className="mt-4 text-sm text-muted-foreground">Of wil je dat ik dit voor jouw zending check? Stuur je HS-code, factuurwaarde en transportkosten en ik check je berekening, je artikel 23 en je DMS 4.1 aangifte.</p>
             <a href="/dms-ics2-checklist.pdf" className="mt-2 inline-block text-sm font-semibold underline">Download de DMS 4.1 en ICS2 Checklist</a>
