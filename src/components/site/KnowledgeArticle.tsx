@@ -43,7 +43,7 @@ export function KnowledgeArticle({ article }: { article: Article }) {
         <aside className="border-y py-8">
           <h2 className="text-2xl font-bold">Welke werkzaamheden blijven bij jou liggen?</h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">{article.takeaway}</p>
-          <Button asChild className="mt-6 h-auto whitespace-normal py-3"><Link to="/contact" search={{ type: "check" }}>Bespreek mijn situatie<ArrowRight /></Link></Button>
+          <Button asChild className="mt-6 h-auto whitespace-normal py-3"><Link to="/contact" search={{ type: "vraag" }}>Bespreek mijn situatie<ArrowRight /></Link></Button>
           <p className="mt-3 text-sm text-muted-foreground">Vrijblijvend, met Marcel persoonlijk.</p>
         </aside>
         <Button asChild variant="link" className="mt-6 h-auto whitespace-normal px-0"><Link to="/douane-administratie">Meer over douane-ondersteuning<ArrowRight /></Link></Button>
