@@ -131,7 +131,7 @@ function Index() {
               Ik ben Marcel van Roosendaal. Blijven douanedossiers, documenten of ordergegevens liggen? Ik neem planbare administratie over voor importeurs, transportbedrijven, handelsbedrijven en expediteurs — op afstand, waar mogelijk in jouw eigen systemen.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg" className="h-auto whitespace-normal px-6 py-3.5"><Link to="/contact" search={{ type: "Vraag" }}>Vertel wat blijft liggen <ArrowRight /></Link></Button>
+              <Button asChild size="lg" className="h-auto whitespace-normal px-6 py-3.5"><Link to="/contact" search={{ type: "vraag" }}>Vertel wat blijft liggen <ArrowRight /></Link></Button>
               <Button asChild variant="outline" size="lg" className="h-auto whitespace-normal border-navy-foreground/30 bg-transparent px-6 py-3.5 text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground"><Link to="/diensten">Bekijk wat ik overneem</Link></Button>
             </div>
             <p className="mt-4 text-sm text-navy-muted">Gratis check · Vrijblijvend · Persoonlijk contact met Marcel</p>
