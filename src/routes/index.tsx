@@ -278,7 +278,7 @@ function Index() {
         <div className="mt-10 border-t pt-8">
           <h3 className="text-xl font-semibold">Wat levert de gratis check je op?</h3>
           <p className="mt-3 max-w-2xl text-muted-foreground">We bespreken jouw knelpunt, welke taken je kunt overdragen en welke informatie daarvoor nodig is. Daarna bepalen we samen of ondersteuning past. Je zit nergens aan vast.</p>
-          <Button asChild className="mt-5 h-auto whitespace-normal py-3"><Link to="/contact" search={{ type: "check" }}>Vertel wat blijft liggen <ArrowRight /></Link></Button>
+          <Button asChild className="mt-5 h-auto whitespace-normal py-3"><Link to="/contact" search={{ type: "Vraag" }}>Vertel wat blijft liggen <ArrowRight /></Link></Button>
         </div>
       </Section>
 
