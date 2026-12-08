@@ -5,7 +5,7 @@ import { SiteLayout, PageHero, Section } from "@/components/site/SiteLayout";
 import { LeadForm } from "@/components/site/forms";
 import { pageHead, SITE } from "@/lib/site";
 
-const search = z.object({ type: z.enum(["cmr", "check", "capaciteit", "vraag", "algemeen"]).optional(), pakket: z.enum(["flex10", "flex20", "flex25", "sprint"]).optional() });
+const search = z.object({ type: z.preprocess((val) => typeof val === "string" ? val.toLowerCase() : val, z.enum(["cmr", "check", "capaciteit", "vraag", "algemeen"]).optional().catch("vraag")), pakket: z.preprocess((val) => typeof val === "string" ? val.toLowerCase() : val, z.enum(["flex10", "flex20", "flex25", "sprint"]).optional().catch(undefined)) });
 
 export const Route = createFileRoute("/contact")({
   validateSearch: search,
