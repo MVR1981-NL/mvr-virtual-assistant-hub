@@ -291,11 +291,11 @@ function Index() {
           <div className="rounded-xl border bg-card p-7 shadow-card">
             <Calculator className="h-8 w-8 text-primary" />
             <h3 className="mt-4 text-xl font-semibold">Importkosten berekenen</h3>
-            <p className="mt-2 text-sm text-muted-foreground">Importeer je goederen van buiten de EU? Bereken in 2 minuten je totale importkosten: douanerechten, btw, inklaring en transport.</p>
+            <p className="mt-2 text-sm text-muted-foreground">Importeer je goederen van buiten de EU? Krijg in 2 minuten een schatting van je importkosten: douanerechten, btw en transport. Exclusief inklaring.</p>
             <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
               <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Douanerechten + btw in 1 overzicht</li>
-              <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Inclusief inklaring en transport</li>
-              <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Direct weten wat je product echt kost</li>
+              <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Exclusief inklaring</li>
+              <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Direct een schatting van wat je product kost</li>
             </ul>
             <Button asChild className="mt-5"><Link to="/importkosten-calculator">Bereken mijn importkosten <ArrowRight /></Link></Button>
           </div>
