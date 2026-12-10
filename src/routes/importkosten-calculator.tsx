@@ -106,7 +106,7 @@ function ImportkostenCalculator() {
             <p className="mt-3 text-xs text-slate-300">Formule: Douanewaarde = Goederen + Transport + Verzekering. Invoerrechten = Douanewaarde x tarief. BTW = (Douanewaarde + Invoerrechten) x 21%. Exclusief inklaringskosten.</p>
           </div>
 
-          <p className="mt-4 text-xs text-muted-foreground">Dit is een schatting op basis van de door jou ingevulde gegevens, zonder accijns, zonder antidumpingrechten en zonder inklaringskosten. Voor een exacte berekening op basis van je HS-code, vraag een gratis check aan.</p>
+          <p className="mt-4 text-xs text-muted-foreground">Dit is een schatting op basis van de door jou ingevulde gegevens, met 21% invoer-btw, zonder accijns, zonder antidumpingrechten en zonder inklaringskosten. Voor een exacte berekening op basis van je HS-code, vraag een gratis check aan.</p>
 
           <div className="mt-6 rounded-xl border bg-card p-5 shadow-card">
             <h2 className="text-lg font-bold">Wil je dit werk niet zelf blijven doen?</h2>
