@@ -4,6 +4,7 @@ import { FileText, Globe2, PackageSearch, TrendingUp, Check, X, ArrowRight, Brie
 import heroPort from "@/assets/hero-port.jpg";
 import { SiteLayout, Section, Eyebrow, CtaButtons, CtaBand } from "@/components/site/SiteLayout";
 import { ChecklistForm } from "@/components/site/forms";
+import { AchterstandTeller } from "@/components/AchterstandTeller";
 import { Button } from "@/components/ui/button";
 import { pageHead, BUSINESS_JSONLD } from "@/lib/site";
 
@@ -190,6 +191,8 @@ function Index() {
           Bekijk alle werkzaamheden <ArrowRight className="h-4 w-4" />
         </Link>
       </Section>
+
+      <AchterstandTeller />
 
       {/* Demo - Zo ziet de overdracht eruit */}
       <Section>
