@@ -36,7 +36,6 @@ function Tarieven() {
               <h2 className="font-display text-xl font-bold">{p.name}</h2>
               <p className="text-sm text-muted-foreground">{p.hours}</p>
               <p className="mt-6"><span className="font-display text-4xl font-bold">{p.price}</span><span className="text-muted-foreground"> / maand</span></p>
-              <p className="mt-1 text-xs text-muted-foreground">excl. btw</p>
               <p className="mt-6 flex-1 text-sm text-muted-foreground">{p.text}</p>
               <Link to="/contact" search={{ type: "capaciteit", pakket: p.pakket }} className={`mt-8 rounded-md px-5 py-3 text-center font-semibold transition ${p.featured ? "bg-primary text-primary-foreground hover:brightness-110" : "border hover:bg-secondary"}`}>Kies {p.name}</Link>
             </div>
