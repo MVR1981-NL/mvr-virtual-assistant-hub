@@ -17,14 +17,14 @@ function Row({
   maxCount?: number;
 }) {
   return (
-    <div className="rounded-xl border bg-card p-5">
+    <div className="rounded-xl border bg-white p-5 text-slate-900 shadow-sm">
       <div className="flex items-baseline justify-between gap-4">
-        <h3 className="font-semibold">{label}</h3>
-        <p className="text-sm text-muted-foreground">
-          <span className="font-display text-lg font-bold text-foreground">{count}×</span> per week · {minutes} min per stuk
+        <h3 className="font-semibold text-slate-900">{label}</h3>
+        <p className="text-sm text-slate-600">
+          <span className="font-display text-lg font-bold text-slate-900">{count}×</span> per week · {minutes} min per stuk
         </p>
       </div>
-      <label className="mt-4 block text-xs font-medium text-muted-foreground">Aantal per week: {count}</label>
+      <label className="mt-4 block text-xs font-medium text-slate-600">Aantal per week: {count}</label>
       <input
         type="range"
         min={0}
@@ -34,7 +34,7 @@ function Row({
         onChange={(e) => setCount(Number(e.target.value))}
         className="mt-1 w-full accent-orange-500"
       />
-      <label className="mt-3 block text-xs font-medium text-muted-foreground">Minuten per stuk: {minutes}</label>
+      <label className="mt-3 block text-xs font-medium text-slate-600">Minuten per stuk: {minutes}</label>
       <input
         type="range"
         min={5}
