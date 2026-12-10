@@ -35,7 +35,7 @@ export const LEGAL: Record<"privacy" | "voorwaarden", Block[]> = {
 ],
 [
 "li",
-"Telefoonnummer, als je die zelf invult in het contactformulier"
+"Telefoonnummer, alleen als je die zelf per e-mail of WhatsApp met ons deelt"
 ],
 [
 "li",
