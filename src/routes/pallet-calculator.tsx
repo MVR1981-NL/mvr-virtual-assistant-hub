@@ -37,7 +37,7 @@ function PalletCalculator() {
   const past = ldm <= trailer.ldm;
   const capaciteit = pallet[trailerType];
   const over = capaciteit - aantal;
-  const procent = Math.min(100, Math.round((ldm / trailer.ldm) * 100));
+  const procent = Math.round((ldm / trailer.ldm) * 100);
 
   return (
     <SiteLayout>
