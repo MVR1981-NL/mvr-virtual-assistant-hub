@@ -6,7 +6,7 @@ import { pageHead } from "@/lib/site";
 export const Route = createFileRoute("/tarieven")({
   head: () => pageHead(
     "Tarieven logistiek & douane ondersteuning | MVR",
-    "Transparante capaciteitsblokken: FLEX 10 (€850), FLEX 20 (€1.650) en FLEX 25 (€2.000) per maand, of een Sprint voor pieken en achterstanden.", "/tarieven"),
+    "Transparante capaciteitsblokken: FLEX 10 (€850), FLEX 20 (€1.650) en FLEX 25 (€2.000) per maand, geen btw (KOR), of een Sprint voor pieken en achterstanden.", "/tarieven"),
   component: Tarieven,
 });
 
@@ -36,11 +36,13 @@ function Tarieven() {
               <h2 className="font-display text-xl font-bold">{p.name}</h2>
               <p className="text-sm text-muted-foreground">{p.hours}</p>
               <p className="mt-6"><span className="font-display text-4xl font-bold">{p.price}</span><span className="text-muted-foreground"> / maand</span></p>
+              <p className="mt-1 text-xs text-muted-foreground">geen btw (KOR)</p>
               <p className="mt-6 flex-1 text-sm text-muted-foreground">{p.text}</p>
               <Link to="/contact" search={{ type: "capaciteit", pakket: p.pakket }} className={`mt-8 rounded-md px-5 py-3 text-center font-semibold transition ${p.featured ? "bg-primary text-primary-foreground hover:brightness-110" : "border hover:bg-secondary"}`}>Kies {p.name}</Link>
             </div>
           ))}
         </div>
+        <p className="mt-4 text-sm text-muted-foreground">Alle bedragen zijn zonder btw. MVR valt onder de kleineondernemersregeling (KOR), dus er komt geen btw bij.</p>
         <div className="mt-6 flex flex-col gap-4 rounded-xl border bg-muted p-8 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="font-display text-xl font-bold">Piek & achterstand Sprint</h2>
