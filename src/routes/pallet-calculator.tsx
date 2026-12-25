@@ -77,16 +77,22 @@ function PalletCalculator() {
               <p className="text-sm font-semibold uppercase tracking-wide">{past ? "Past in je voertuig" : "Past NIET in je voertuig"}</p>
               <p className="mt-3 text-3xl font-bold">{ldm.toFixed(1)} laadmeters</p>
               <p className="mt-2 text-sm text-muted-foreground">{aantal} x {pallet.label} = {ldm.toFixed(1)} van {trailer.ldm} laadmeters ({procent}% vol)</p>
-              <p className="mt-3 text-sm font-medium">{past ? `Er passen nog ${over} pallets bij in deze ${trailer.label.toLowerCase()}.` : `Te veel. Je komt ${Math.abs(over)} pallets te kort. Neem een grotere auto of splits je lading.`}</p>
+              <p className="mt-3 text-sm font-medium">{past ? `Er passen nog ${over} pallets bij in deze ${trailer.label.toLowerCase()}.` : `Te veel. Je zit ${Math.abs(over)} pallets boven de capaciteit. Neem een grotere auto of splits je lading.`}</p>
             </div>
             <div className="mt-5 rounded-xl border bg-card p-6">
               <h3 className="font-semibold">Zo rekenen we</h3>
               <p className="mt-2 text-sm text-muted-foreground">1 laadmeter = 1 meter lengte van je laadvloer bij 2,40 m breedte. Euro-pallet: 1,20 x 0,80 / 2,40 = 0,4 laadmeter. Blokpallet: 1,20 x 1,00 / 2,40 = 0,5 laadmeter.</p>
               <p className="mt-3 text-sm text-muted-foreground">Let op: dit is een indicatie. Stapelbare lading, gewicht en laadvolgorde kunnen het in de praktijk anders maken.</p>
             </div>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Button asChild><Link to="/transportkosten-calculator">Bereken ook je ritkosten <ArrowRight /></Link></Button>
-              <Button asChild variant="outline"><Link to="/transport-tools">Alle transport tools</Link></Button>
+            <div className="mt-5 rounded-xl border bg-card p-6 shadow-card">
+              <h3 className="font-semibold">Moet dit ook gepland of uitgezocht worden?</h3>
+              <p className="mt-2 text-sm text-muted-foreground">Stuur je uitkomst door en vertel waar het naartoe moet. Dan kijk ik met je mee naar planning, capaciteit en de administratie eromheen.</p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <Button asChild><Link to="/contact" search={{ type: "vraag" }} onClick={() => { try { sessionStorage.setItem("mvr_prefill", `Ik heb de pallet-calculator gebruikt: ${aantal} x ${pallet.label}, ${ldm.toFixed(1)} laadmeters, ${past ? "past" : "past niet"} in ${trailer.label} (${procent}% vol). Kun je dit voor mij inplannen of uitzoeken?`); } catch {} }}>Laat Marcel meekijken <ArrowRight /></Link></Button>
+                <Button asChild variant="outline"><Link to="/transportkosten-calculator">Bereken ook je ritkosten</Link></Button>
+              </div>
+              <p className="mt-3 text-xs text-muted-foreground">Vrijblijvend - je berekening staat al in je bericht klaar.</p>
+              <Link to="/transport-tools" className="mt-3 inline-block text-sm font-semibold underline">Alle transport tools</Link>
             </div>
           </div>
         </div>
