@@ -322,7 +322,7 @@ function Index() {
           <div>
             <Eyebrow>Gratis CMR-check</Eyebrow>
             <h2 className="mt-3 text-3xl font-bold md:text-4xl">Laat één CMR nakijken</h2>
-            <p className="mt-4 text-muted-foreground">Vertel kort waar je over twijfelt. Ik reageer persoonlijk en laat je weten hoe je de vrachtbrief kunt delen. Je krijgt terug welke gegevens aandacht vragen en wat je eventueel kunt aanpassen.</p>
+            <p className="mt-4 text-muted-foreground">Vertel kort waar je over twijfelt. Ik reageer persoonlijk en laat je weten hoe je de vrachtbrief kunt delen. Maak namen en adressen op de CMR onleesbaar voordat je hem deelt. Je krijgt terug welke gegevens aandacht vragen en wat je eventueel kunt aanpassen.</p>
             <ul className="mt-5 space-y-2 text-sm text-muted-foreground">
               <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Binnen 1 werkdag reactie van Marcel zelf</li>
               <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> Je ziet meteen of je administratie klopt</li>
