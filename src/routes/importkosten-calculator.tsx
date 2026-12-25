@@ -50,6 +50,7 @@ function ImportkostenCalculator() {
   const btw = artikel23 ? 0 : btwBasis * 0.21;
   const kostenExclusiefBtw = douanewaarde + invoerrechten;
   const totaal = douanewaarde + invoerrechten + btw;
+  const categorieLabel = TARIEVEN.find((t) => t.value === categorie)?.label ?? categorie;
 
   const handleCategorie = (value: string) => {
     setCategorie(value);
@@ -112,9 +113,10 @@ function ImportkostenCalculator() {
             <h2 className="text-lg font-bold">Wil je dit werk niet zelf blijven doen?</h2>
             <p className="mt-1 text-sm text-muted-foreground">Ik verzamel en controleer de gegevens, bereid de aangifte voor en werk die waar afgesproken uit in jouw systeem. Vooraf leggen we vast wie de aangifte formeel indient en wie welke verantwoordelijkheid draagt.</p>
             <div className="mt-4 flex flex-wrap gap-3">
-              <Link to="/douane-administratie" className="inline-block rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white">Bekijk douane-administratie</Link>
-             <Link to="/contact" search={{ type: "vraag" }} className="inline-block rounded-lg border px-4 py-2.5 text-sm font-semibold">Vertel wat blijft liggen</Link>
+              <Link to="/contact" search={{ type: "vraag" }} onClick={() => { try { sessionStorage.setItem("mvr_prefill", `Ik heb de importkosten-calculator gebruikt (${categorieLabel}): douanewaarde ${formatEUR(douanewaarde)}, invoerrechten ${tariefNum}% (${formatEUR(invoerrechten)}), geschat totaal ${formatEUR(totaal)}${artikel23 ? ", artikel 23 verlegd" : ""}. Kun je dit voor mijn zending checken?`); } catch {} }} className="inline-block rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white">Laat Marcel dit checken</Link>
+              <Link to="/douane-administratie" className="inline-block rounded-lg border px-4 py-2.5 text-sm font-semibold">Bekijk douane-administratie</Link>
             </div>
+            <p className="mt-3 text-xs text-muted-foreground">Vrijblijvend - je berekening staat al in je bericht klaar.</p>
             <p className="mt-4 text-sm text-muted-foreground">Of wil je dat ik dit voor jouw zending check? Stuur je HS-code, factuurwaarde en transportkosten en ik check je berekening, je artikel 23 en je DMS 4.1 aangifte.</p>
             <a href="/dms-ics2-checklist.pdf" className="mt-2 inline-block text-sm font-semibold underline">Download de DMS 4.1 en ICS2 Checklist</a>
           </div>
