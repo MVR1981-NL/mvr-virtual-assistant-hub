@@ -11,7 +11,7 @@ export const Route = createFileRoute("/douane-administratie")({
 });
 
 const TAKEN = [
-  { i: FileCheck2, t: "Voorbereiding van douane-aangiftes", d: "Alle benodigde informatie verzamelen, controleren en compleet maken: goederenwaarde, oorsprong, HS-codes en documenten. Waar mogelijk werk ik de aangifte direct uit in het platform van jouw organisatie." },
+  { i: FileCheck2, t: "Voorbereiding van douane-aangiftes", d: "Alle benodigde informatie verzamelen, controleren en compleet maken: goederenwaarde, oorsprong, HS-codes en documenten. Waar mogelijk voer ik de voorbereide gegevens direct in het platform van jouw organisatie in." },
   { i: Search, t: "HS-codes en goedereninformatie", d: "Juiste tariefclassificatie is de basis van elke aangifte. Ik controleer en verzamel HS-codes, productomschrijvingen en oorsprongsgegevens, en leg twijfelgevallen voor ter beslissing." },
   { i: AlertTriangle, t: "Nieuwe regelgeving vertaald naar de praktijk", d: "Denk aan EUDR, lage-waarde-heffingen en product identifiers. Ik verifieer wat er verandert aan de hand van officiële bronnen en leg uit wat het voor jouw goederenstroom betekent." },
   { i: MessagesSquare, t: "Communicatie met brokers en douane", d: "Vragen van je expediteur of customs broker beantwoorden, ontbrekende gegevens aanleveren en vertragingen voorkomen door tijdig en volledig te reageren." },
